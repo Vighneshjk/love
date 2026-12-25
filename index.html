@@ -1,102 +1,234 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>A Little Surprise for Kunju ❤️</title>
+    <meta name="theme-color" content="#160b18">
 
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="A little Christmas and New Year surprise made with love for Kunju.">
+
+    <title>Merry Christmas & Happy New Year, Kunju ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
 
-    <!-- Falling Hearts -->
+    <!-- Falling Hearts Background -->
     <div id="petals"></div>
 
+
+    <!-- Main Website -->
     <main class="container">
 
-        <section class="card">
+        <div class="card">
 
-            <!-- Opening Envelope -->
-            <div id="intro">
 
-                <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+            <!-- ================================= -->
+            <!-- 1. INTRO / OPENING ENVELOPE -->
+            <!-- ================================= -->
 
-                <h1>Hey, Kunju! 💗</h1>
+            <section id="intro">
+
+                <div class="eyebrow">
+                    A LITTLE CHRISTMAS SURPRISE
+                </div>
+
+                <h1>
+                    Hey Kunju! ❤️
+                </h1>
 
                 <p>
-                    A surprise is waiting for you.
-                    <br>
-                    Click to claim it.
+                    I have something special for you...
                 </p>
 
-                <div class="envelope" id="envelope">
-                    <div class="letter">♥</div>
-                    <div class="flap"></div>
+                <div class="envelope-container">
+
+                    <div id="envelope" class="envelope">
+
+                        <div class="envelope-back"></div>
+
+                        <div class="envelope-letter">
+                            <span>💌</span>
+                        </div>
+
+                        <div class="envelope-front"></div>
+
+                        <div class="envelope-flap"></div>
+
+                        <div class="envelope-heart">
+                            ❤️
+                        </div>
+
+                    </div>
+
                 </div>
+
+                <p class="small">
+                    A little message, made just for you.
+                </p>
 
                 <button id="openBtn">
-                    Open Your Surprise 💌
+                    Open Your Surprise 💗
                 </button>
 
-                <p class="small">Made with love, just for you.</p>
-
-            </div>
+            </section>
 
 
-            <!-- Questions -->
-            <div id="quiz" class="hidden">
+
+            <!-- ================================= -->
+            <!-- 2. QUESTION SECTION -->
+            <!-- ================================= -->
+
+            <section id="quiz" class="hidden">
+
+                <div class="eyebrow">
+                    A MOMENT JUST FOR YOU
+                </div>
+
+                <h1>
+                    Let's Begin! ✨
+                </h1>
+
+                <!-- Progress Bar -->
 
                 <div class="progress">
-                    <span id="progressBar"></span>
+
+                    <div id="progressBar"></div>
+
                 </div>
+
+
+                <!-- Dynamic Questions -->
 
                 <div id="questionContent"></div>
 
-            </div>
+            </section>
 
 
-            <!-- Final Message -->
-            <div id="ending" class="hidden">
 
-                <p class="eyebrow">ONE LAST THING...</p>
+            <!-- ================================= -->
+            <!-- 3. FINAL CHRISTMAS & NEW YEAR LETTER -->
+            <!-- ================================= -->
 
-                <div class="final-heart">❤️</div>
+            <section id="ending" class="hidden">
 
-                <h1>lub u kunju</h1>
-
-                <h2>I really, really miss you.</h2>
-
-                <p>
-                    Sending you a thousand hugs,
-                    a thousand flowers,
-                    and all my love. 🌹
+                <p class="eyebrow">
+                    A LITTLE WISH FROM MY HEART
                 </p>
 
+                <div class="final-heart">
+                    ❤️
+                </div>
+
+                <h1 class="holiday-title">
+                    Merry Christmas
+                </h1>
+
+                <h2 class="new-year-title">
+                    & Happy New Year, Kunju! ✨
+                </h2>
+
+
+                <!-- Letter -->
+
+                <div class="letter-paper">
+
+                    <p class="letter-greeting">
+                        My dearest Kunju, 💗
+                    </p>
+
+                    <p>
+                        As this beautiful year comes to an end,
+                        I just want to wish you endless happiness,
+                        countless smiles, and beautiful memories.
+                    </p>
+
+                    <p>
+                        May this Christmas fill your heart with warmth,
+                        and may the coming year bring you more success,
+                        new opportunities, courage and everything
+                        you've been dreaming of.
+                    </p>
+
+                    <p>
+                        No matter what the next year brings,
+                        always keep smiling, keep shining
+                        and never stop believing in yourself.
+                    </p>
+
+                    <p class="letter-highlight">
+                        You deserve all the happiness in this world. ❤️
+                    </p>
+
+                    <p class="letter-sign">
+                        With lots of love,<br>
+                        Always yours. 💌
+                    </p>
+
+                </div>
+
+
+                <h2 class="final-wish">
+                    Happy Christmas & Happy New Year! 🎄
+                </h2>
+
+                <p class="small">
+                    A new year, new memories,
+                    and endless reasons to smile.
+                </p>
+
+
+                <!-- Restart -->
+
                 <button id="againBtn">
-                    Read It Again 💗
+                    Relive This Little Surprise 💗
                 </button>
 
-            </div>
+            </section>
 
-        </section>
+
+        </div>
 
     </main>
 
 
-    <!-- Background Music -->
-    <audio id="song" loop>
-        <source src="a-thousand-years" type="audio/mpeg">
+
+    <!-- ================================= -->
+    <!-- BACKGROUND MUSIC -->
+    <!-- ================================= -->
+
+    <audio id="song" loop preload="auto">
+
+        <source src="./a-thousand-years.mp3" type="audio/mpeg">
+
+        Your browser does not support the audio element.
+
     </audio>
 
-    <button class="music" id="musicBtn">
+
+    <!-- Music Control Button -->
+
+    <button id="musicBtn" class="music-btn">
         ♫ Music: Off
     </button>
 
 
-    <script src="script.js"></script>
+    <!-- JavaScript -->
+    <script src="./script.js"></script>
 
 </body>
+
 </html>
