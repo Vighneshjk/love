@@ -12,6 +12,7 @@ const content = document.getElementById("questionContent");
 const progress = document.getElementById("progressBar");
 
 let current = 0;
+let isStarted = false;
 
 
 // ----------------------------------
@@ -19,27 +20,20 @@ let current = 0;
 // ----------------------------------
 
 function makeHeart() {
-
     const el = document.createElement("span");
 
     el.className = "heart";
+    el.textContent = Math.random() > 0.25 ? "♥" : "♡";
 
-    el.textContent =
-        Math.random() > 0.25 ? "♥" : "♡";
-
-    el.style.left =
-        Math.random() * 100 + "vw";
-
-    el.style.fontSize =
-        (10 + Math.random() * 17) + "px";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (10 + Math.random() * 17) + "px";
 
     el.style.setProperty(
         "--drift",
         (Math.random() * 130 - 65) + "px"
     );
 
-    el.style.animationDuration =
-        (6 + Math.random() * 7) + "s";
+    el.style.animationDuration = (6 + Math.random() * 7) + "s";
 
     petals.appendChild(el);
 
@@ -58,27 +52,17 @@ for (let i = 0; i < 14; i++) {
 // ----------------------------------
 
 musicBtn.addEventListener("click", async () => {
-
     if (song.paused) {
-
         try {
-
             await song.play();
-
             musicBtn.textContent = "♫ Music: On";
-
         } catch (error) {
-
             musicBtn.textContent = "♫ Tap to play music";
         }
-
     } else {
-
         song.pause();
-
         musicBtn.textContent = "♫ Music: Off";
     }
-
 });
 
 
@@ -86,43 +70,33 @@ musicBtn.addEventListener("click", async () => {
 // 3. Open envelope
 // ----------------------------------
 
-function start() {
+async function start() {
+    if (isStarted) return;
 
-    const envelope =
-        document.getElementById("envelope");
+    isStarted = true;
+
+    const envelope = document.getElementById("envelope");
 
     envelope.classList.add("open");
 
+    try {
+        await song.play();
+        musicBtn.textContent = "♫ Music: On";
+    } catch (error) {
+        musicBtn.textContent = "♫ Tap to play music";
+    }
+
     setTimeout(() => {
-
         intro.classList.add("hidden");
-
         quiz.classList.remove("hidden");
 
         current = 0;
-
         showQuestion();
-
     }, 650);
-
-
-    // Browser allows playback after user interaction
-
-    song.play()
-        .then(() => {
-            musicBtn.textContent = "♫ Music: On";
-        })
-        .catch(() => {
-            musicBtn.textContent = "♫ Tap to play music";
-        });
-
 }
 
-document.getElementById("openBtn")
-    .addEventListener("click", start);
-
-document.getElementById("envelope")
-    .addEventListener("click", start);
+document.getElementById("openBtn").addEventListener("click", start);
+document.getElementById("envelope").addEventListener("click", start);
 
 
 // ----------------------------------
@@ -130,61 +104,37 @@ document.getElementById("envelope")
 // ----------------------------------
 
 const questions = [
-
     {
         title: "1. Engane undayirunnu Christmas? 🎄",
-
-        options: [
-            "Good 😊",
-            "Bad 🥺"
-        ],
-
-        response:
-            "Thank you for sharing that with me. 💗"
+        options: ["Good 😊", "Bad 🥺"],
+        response: "Thank you for sharing that with me. 💗"
     },
 
     {
         title: "2. Are you really happy in this moment? 💞",
-
-        options: [
-            "Yes ❤️",
-            "No 🥺"
-        ],
-
-        response:
-            "I hope more happiness finds you every day. 💗"
+        options: ["Yes ❤️", "No 🥺"],
+        response: "I hope more happiness finds you every day. 💗"
     },
 
     {
-        title:
-            "3. Enthokke aayalum, puthiya year aanu varunne! ✨",
-
-        message:
-            "Be prepared for the next year with more success, happiness and beautiful moments. You deserve all the good things coming your way!",
-
-        options: [
-            "Continue 💗"
-        ],
-
+        title: "3. Enthokke aayalum, puthiya year aanu varunne! ✨",
+        message: "Be prepared for the next year with more success, happiness and beautiful moments. You deserve all the good things coming your way!",
+        options: ["Continue 💗"],
         response: ""
     }
-
 ];
 
 
 // ----------------------------------
-// 5. Display question
+// 5. Display questions
 // ----------------------------------
 
 function showQuestion() {
-
     const q = questions[current];
 
-    progress.style.width =
-        ((current + 1) / 4 * 100) + "%";
+    progress.style.width = ((current + 1) / 4 * 100) + "%";
 
     content.innerHTML = `
-
         <div class="step">
 
             <div class="eyebrow">
@@ -196,62 +146,40 @@ function showQuestion() {
             ${q.message ? `<p>${q.message}</p>` : ""}
 
             <div class="choices">
-
                 ${q.options.map((option, i) => `
-
-                    <button
-                        class="choice"
-                        data-choice="${i}">
-
+                    <button class="choice" data-choice="${i}">
                         ${option}
-
                     </button>
-
                 `).join("")}
-
             </div>
 
             <p class="small" id="response"></p>
 
         </div>
-
     `;
 
+    content.querySelectorAll("[data-choice]").forEach(button => {
+        button.addEventListener("click", () => {
 
-    content.querySelectorAll("[data-choice]")
-        .forEach(button => {
+            const response = document.getElementById("response");
 
-            button.addEventListener("click", () => {
+            response.textContent = q.response;
 
-                const response =
-                    document.getElementById("response");
-
-                response.textContent = q.response;
-
-                content.querySelectorAll("button")
-                    .forEach(btn => btn.disabled = true);
-
-
-                setTimeout(() => {
-
-                    current++;
-
-                    if (current < questions.length) {
-
-                        showQuestion();
-
-                    } else {
-
-                        showFinalQuestion();
-
-                    }
-
-                }, 950);
-
+            content.querySelectorAll("button").forEach(btn => {
+                btn.disabled = true;
             });
 
-        });
+            setTimeout(() => {
+                current++;
 
+                if (current < questions.length) {
+                    showQuestion();
+                } else {
+                    showFinalQuestion();
+                }
+            }, 950);
+        });
+    });
 }
 
 
@@ -260,62 +188,75 @@ function showQuestion() {
 // ----------------------------------
 
 function showFinalQuestion() {
-
     progress.style.width = "100%";
 
     content.innerHTML = `
+        <div class="step">
 
-        <div class="eyebrow">
-            THE LAST QUESTION
+            <div class="eyebrow">
+                THE LAST QUESTION
+            </div>
+
+            <h2>
+                Ready for one last message? 💌
+            </h2>
+
+            <p>
+                Something special is waiting for you...
+            </p>
+
+            <div class="choices">
+                <button class="choice" id="lastBtn">
+                    Open my message ❤️
+                </button>
+            </div>
+
         </div>
-
-        <h2>
-            Ready for one last message? 💌
-        </h2>
-
-        <div class="choices">
-
-            <button class="choice" id="lastBtn">
-
-                Open my message ❤️
-
-            </button>
-
-        </div>
-
     `;
 
+    document.getElementById("lastBtn").addEventListener("click", () => {
 
-    document.getElementById("lastBtn")
-        .addEventListener("click", () => {
+        quiz.classList.add("hidden");
+        ending.classList.remove("hidden");
 
-            quiz.classList.add("hidden");
+        celebrate();
 
-            ending.classList.remove("hidden");
-
-        });
-
+    });
 }
 
 
 // ----------------------------------
-// 7. Restart website
+// 7. Celebration effect
 // ----------------------------------
 
-document.getElementById("againBtn")
-    .addEventListener("click", () => {
+function celebrate() {
+    for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+            makeHeart();
+        }, i * 100);
+    }
+}
 
-        ending.classList.add("hidden");
 
-        intro.classList.remove("hidden");
+// ----------------------------------
+// 8. Restart website
+// ----------------------------------
 
-        document.getElementById("envelope")
-            .classList.remove("open");
+document.getElementById("againBtn").addEventListener("click", () => {
 
-        song.pause();
+    ending.classList.add("hidden");
+    intro.classList.remove("hidden");
 
-        song.currentTime = 0;
+    document.getElementById("envelope").classList.remove("open");
 
-        musicBtn.textContent = "♫ Music: Off";
+    song.pause();
+    song.currentTime = 0;
 
-    });
+    musicBtn.textContent = "♫ Music: Off";
+
+    current = 0;
+    isStarted = false;
+
+    progress.style.width = "0%";
+
+});
